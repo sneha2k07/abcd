@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusSwap – Student Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f5f7fb;--s:#fff;--t:#0f1b33;--m:#5b6784;--l:#e1e6f0;--a:#2450f5;--ac:#fff;--g:#0e8a5f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1220;--s:#151d30;--t:#eef1f8;--m:#9aa6c2;--l:#26304a;--a:#6d8cff;--ac:#0c1220;--g:#3fd19a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 Manrope,system-ui,sans-serif}
+header{background:var(--s);border-bottom:1px solid var(--l);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--a)}
+.search{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--l);border-radius:10px;background:var(--bg);color:var(--t);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--l);background:var(--s);color:var(--t);padding:9px 14px;font-weight:600}
+button.p{background:var(--a);color:var(--ac);border-color:var(--a)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{padding:22px 0 8px}.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 8px;letter-spacing:-1px;font-weight:800}
+.hero p{color:var(--m);margin:0;max-width:56ch}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px;color:var(--m);font-size:13px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.chip{white-space:nowrap;border-radius:99px;padding:7px 14px;font-size:14px}
+.chip.on{background:var(--t);color:var(--bg);border-color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:110px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb h3{margin:0;font-size:15px}.meta{color:var(--m);font-size:12.5px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:18px}
+.tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--l);width:max-content}
+.empty{padding:40px;text-align:center;color:var(--m)}
+.ov{position:fixed;inset:0;background:rgba(8,12,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--s);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:22px;border:1px solid var(--l)}
+.modal h2{margin:0 0 12px;font-size:20px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:var(--m)}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--l);border-radius:10px;background:var(--bg);color:var(--t);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--l)}
+.tot{font-weight:800;font-size:17px;border:0}
+.pay{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:12px}
+@media(max-width:480px){.pay{grid-template-columns:1fr;justify-items:center}}
+#qr{background:#fff;padding:10px;border-radius:10px;border:1px solid var(--l)}
+.bank{font-size:13.5px;width:100%}.bank div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--l)}
+.bank span{color:var(--m)}.bank b{text-align:right;word-break:break-all}
+.note{font-size:12.5px;color:var(--m);margin-top:10px}
+.ok{color:var(--g);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stats div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.stats b{display:block;font-size:18px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo">Campus<b>Swap</b></div>
+<input class="search" id="q" placeholder="Search books, bikes, calculators…" aria-label="Search">
+<button class="p" id="sellBtn">Sell an item</button>
+<button id="cartBtn">Cart (<span id="cc">0</span>)</button>
+<button id="admBtn" title="Owner dashboard">Owner</button>
+</div></header>
+<main>
+<section class="hero">
+<h1>Buy cheap. Sell what you don’t use.</h1>
+<p>Students buy and sell day-to-day things with each other. Every sale is paid through CampusSwap, so buyers and sellers are both protected.</p>
+<div class="trust"><span>Verified student sellers</span><span>Pay once, collect on campus</span><span>Seller paid after handover</span></div>
+</section>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="ov" id="cartOv"><div class="modal"><h2>Your cart</h2><div id="cartBody"></div>
+<div class="acts"><button onclick="closeAll()">Keep browsing</button><button class="p" id="goPay">Pay now</button></div></div></div>
+
+<div class="ov" id="payOv"><div class="modal"><h2>Pay for your order</h2><div id="payBody"></div></div></div>
+
+<div class="ov" id="sellOv"><div class="modal"><h2>List an item</h2>
+<label>Item name</label><input id="sn" placeholder="e.g. Engineering Maths textbook">
+<div class="two"><div><label>Your price</label><input id="sp" type="number" min="1" placeholder="40"></div>
+<div><label>Category</label><select id="sc"></select></div></div>
+<div class="two"><div><label>Condition</label><select id="sd"><option>Like new</option><option>Good</option><option>Used</option></select></div>
+<div><label>Your campus</label><input id="su" placeholder="Campus / hostel"></div></div>
+<p class="note" id="feeNote">Buyers pay your price plus a small service fee.</p>
+<div class="acts"><button onclick="closeAll()">Cancel</button><button class="p" id="sellSave">Publish listing</button></div></div></div>
+
+<div class="ov" id="admOv"><div class="modal"><h2>Owner dashboard</h2>
+<div class="stats"><div><b id="stO">0</b>Orders</div><div><b id="stV">0</b>Sales value</div><div><b id="stE">0</b>Your earnings</div></div>
+<p class="note">Payment details below are used for the checkout page and the QR code.</p>
+<div class="two"><div><label>Account holder</label><input id="aN"></div><div><label>Bank name</label><input id="aB"></div></div>
+<div class="two"><div><label>IBAN / account no.</label><input id="aI"></div><div><label>Swift / IFSC (optional)</label><input id="aS"></div></div>
+<div class="two"><div><label>Currency</label><input id="aC"></div><div><label>Commission (%)</label><input id="aF" type="number" min="0" max="50"></div></div>
+<div class="acts"><button onclick="closeAll()">Close</button><button class="p" id="aSave">Save</button></div></div></div>
+
+<script>
+var S={name:"CampusSwap Trading",bank:"Emirates NBD",iban:"AE00 0000 0000 0000 0000 000",swift:"EBILAEAD",cur:"AED",fee:10};
+var cats=["All","Books","Food","Electronics","Stationery","Hostel & Room","Clothes","Cycles & Rides"];
+var cols=["#2450f5","#0e8a5f","#c2410c","#7c3aed","#be185d","#0f766e","#b45309","#475569"];
+var items=[
+{n:"Calculus & Linear Algebra textbook",p:45,c:"Books",d:"Good",u:"Block A"},
+{n:"Scientific calculator (Casio fx-991)",p:35,c:"Electronics",d:"Like new",u:"Engineering"},
+{n:"Homemade brownies, box of 6",p:15,c:"Food",d:"Fresh",u:"Hostel 2"},
+{n:"Notes: Organic Chemistry (printed)",p:12,c:"Books",d:"Good",u:"Science"},
+{n:"Desk lamp with USB charging",p:25,c:"Hostel & Room",d:"Like new",u:"Hostel 1"},
+{n:"Mini fridge, 45L",p:180,c:"Hostel & Room",d:"Used",u:"Hostel 3"},
+{n:"Drafting kit + A3 board",p:50,c:"Stationery",d:"Good",u:"Architecture"},
+{n:"City bicycle with lock",p:220,c:"Cycles & Rides",d:"Used",u:"Main gate"},
+{n:"Lab coat, size M",p:18,c:"Clothes",d:"Like new",u:"Medical"},
+{n:"Bluetooth earphones",p:30,c:"Electronics",d:"Good",u:"Block B"},
+{n:"Pasta & sandwich meal prep, weekly",p:60,c:"Food",d:"Fresh",u:"Hostel 2"},
+{n:"Highlighters and notebooks bundle",p:10,c:"Stationery",d:"New",u:"Library"}];
+var cart=[],cat="All",orders=[],$=function(i){return document.getElementById(i)};
+function money(v){return S.cur+" "+v.toFixed(2)}
+function fee(v){return v*S.fee/100}
+function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c==cat?" on":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");
+document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){cat=b.dataset.c;chips();render()}})}
+function render(){var q=$("q").value.toLowerCase();
+var l=items.map(function(x,i){x.i=i;return x}).filter(function(x){return(cat=="All"||x.c==cat)&&x.n.toLowerCase().indexOf(q)>-1});
+$("grid").innerHTML=l.length?l.map(function(x){var k=cols[cats.indexOf(x.c)%cols.length];
+return '<div class="card"><div class="ph" style="background:'+k+'">'+x.n.charAt(0)+'</div><div class="cb"><span class="tag">'+x.d+'</span><h3>'+x.n+'</h3><div class="meta">'+x.c+' · '+x.u+'</div><div class="row"><span class="price">'+money(x.p)+'</span><button class="p" onclick="add('+x.i+')">Add</button></div></div></div>'}).join(""):'<div class="empty">Nothing matches yet. Try another word or list the item yourself.</div>'}
+function add(i){if(cart.indexOf(i)<0)cart.push(i);$("cc").textContent=cart.length;$("cartBtn").textContent="Cart ("+cart.length+")"}
+function closeAll(){document.querySelectorAll(".ov").forEach(function(o){o.classList.remove("on")})}
+function totals(){var s=0;cart.forEach(function(i){s+=items[i].p});var f=fee(s);return{s:s,f:f,t:s+f}}
+function showCart(){var t=totals();
+$("cartBody").innerHTML=cart.length?cart.map(function(i){return '<div class="line"><span>'+items[i].n+'</span><span>'+money(items[i].p)+' <button onclick="rm('+i+')" aria-label="Remove">✕</button></span></div>'}).join("")+'<div class="line"><span>Service fee ('+S.fee+'%)</span><span>'+money(t.f)+'</span></div><div class="line tot"><span>Total</span><span>'+money(t.t)+'</span></div>':'<div class="empty">Your cart is empty.</div>';
+$("goPay").style.display=cart.length?"":"none";$("cartOv").classList.add("on")}
+function rm(i){cart.splice(cart.indexOf(i),1);$("cartBtn").textContent="Cart ("+cart.length+")";showCart()}
+function pay(){var t=totals(),ref="CS"+Math.floor(10000+Math.random()*89999);closeAll();
+var txt="PAY TO: "+S.name+"\nBANK: "+S.bank+"\nIBAN/ACC: "+S.iban+(S.swift?"\nSWIFT: "+S.swift:"")+"\nAMOUNT: "+S.cur+" "+t.t.toFixed(2)+"\nREF: "+ref;
+$("payBody").innerHTML='<p class="note" style="margin-top:0">Scan the QR with your banking app, or transfer manually. Use the reference so we can match your payment.</p><div class="pay"><div id="qr"></div><div class="bank"><div><span>Pay to</span><b>'+S.name+'</b></div><div><span>Bank</span><b>'+S.bank+'</b></div><div><span>IBAN / Account</span><b>'+S.iban+'</b></div>'+(S.swift?'<div><span>Swift / IFSC</span><b>'+S.swift+'</b></div>':'')+'<div><span>Amount</span><b>'+money(t.t)+'</b></div><div><span>Reference</span><b>'+ref+'</b></div></div></div><p class="note">Your money is held by CampusSwap and released to the seller after you collect the item.</p><div class="acts"><button onclick="closeAll()">Back</button><button class="p" id="paid">I’ve paid</button></div>';
+$("payOv").classList.add("on");
+try{new QRCode($("qr"),{text:txt,width:150,height:150})}catch(e){$("qr").textContent="QR unavailable"}
+$("paid").onclick=function(){orders.push({ref:ref,s:t.s,f:t.f});cart=[];$("cartBtn").textContent="Cart (0)";
+$("payBody").innerHTML='<p class="ok">Thanks. Order '+ref+' received.</p><p>We’ll confirm your payment and message you the seller’s campus meeting point.</p><div class="acts"><button class="p" onclick="closeAll()">Done</button></div>'}}
+function stats(){var v=0,e=0;orders.forEach(function(o){v+=o.s+o.f;e+=o.f});$("stO").textContent=orders.length;$("stV").textContent=money(v);$("stE").textContent=money(e)}
+$("q").oninput=render;$("cartBtn").onclick=showCart;$("goPay").onclick=pay;
+$("sellBtn").onclick=function(){$("feeNote").textContent="Buyers pay your price plus a "+S.fee+"% service fee. Your price is what you receive.";$("sellOv").classList.add("on")};
+$("sc").innerHTML=cats.slice(1).map(function(c){return"<option>"+c+"</option>"}).join("");
+$("sellSave").onclick=function(){var n=$("sn").value.trim(),p=parseFloat($("sp").value);if(!n||!(p>0)){alert("Add an item name and a price.");return}
+items.unshift({n:n,p:p,c:$("sc").value,d:$("sd").value,u:$("su").value||"Campus"});cart=cart.map(function(i){return i+1});$("sn").value="";$("sp").value="";closeAll();cat="All";chips();render()};
+$("admBtn").onclick=function(){$("aN").value=S.name;$("aB").value=S.bank;$("aI").value=S.iban;$("aS").value=S.swift;$("aC").value=S.cur;$("aF").value=S.fee;stats();$("admOv").classList.add("on")};
+$("aSave").onclick=function(){S.name=$("aN").value;S.bank=$("aB").value;S.iban=$("aI").value;S.swift=$("aS").value;S.cur=$("aC").value||"AED";S.fee=parseFloat($("aF").value)||0;closeAll();render()};
+document.querySelectorAll(".ov").forEach(function(o){o.onclick=function(e){if(e.target==o)closeAll()}});
+chips();render();
+</script>
+</body>
+</html>
